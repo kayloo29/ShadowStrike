@@ -817,7 +817,3 @@ function loop(agora) {
 }
 
 requestAnimationFrame(loop);
-  atualizarHUD();
-}
-
-requestAnimationFrame(loop);
