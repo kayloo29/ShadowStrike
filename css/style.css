@@ -427,3 +427,5 @@ canvas.filtro-sandevistan {
 .btn-mob.dash { border-color: #a855f7; color: #a855f7; }
 .btn-mob.ult { border-color: #ec4899; color: #f472b6; grid-column: span 2; height: 42px; }
 .btn-mob.sande { border-color: #22c55e; color: #4ade80; grid-column: span 2; height: 42px; }
+.btn-mob.cam { border-color: #38bdf8; color: #38bdf8; grid-column: span 2; height: 38px; }
+.btn-mob.cam.ativa { background: rgba(56, 189, 248, 0.35); color: #ffffff; }
