@@ -3,55 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>SHADOW STRIKE — Boxing Arena</title>
+  <title>SHADOW STRIKE</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/modals.css" />
 </head>
 <body>
 
-  <!-- TELA DE ABERTURA (SHADOW STRIKE) -->
   <div id="intro-screen" class="intro-screen">
     <div class="intro-logo">
       <span class="logo-top">SHADOW</span>
       <span class="logo-bottom">STRIKE</span>
     </div>
-    <p class="intro-sub">CARREGANDO ARENA...</p>
+    <p class="intro-sub">CARREGANDO...</p>
   </div>
 
-  <!-- TRANSIÇÃO DE ENTRADA / LOJA / INVENTÁRIO -->
   <div id="transicao-tela" class="transicao-tela">
     <div class="faixa-transicao f1"></div>
     <div class="faixa-transicao f2"></div>
     <div class="faixa-transicao f3"></div>
   </div>
 
-  <!-- CUTSCENE DE ULTIMATE -->
   <div id="cutscene-ult" class="cutscene-ult escondido">
     <div class="cutscene-linhas"></div>
     <div class="cutscene-texto" id="cutscene-nome">ULTIMATE!</div>
   </div>
 
-  <!-- HUD DO LOBBY -->
   <div id="hud-lobby" class="hud-lobby">
     <div class="lobby-recursos">
-      <span class="badge-dinheiro">💵 $<span id="hud-dinheiro">0</span></span>
-      <span class="badge-spin normal">🎲 Spins: <span id="hud-spins-normais">0</span></span>
-      <span class="badge-spin lucky">🍀 Lucky: <span id="hud-spins-lucky">0</span></span>
+      <span class="badge-dinheiro">$<span id="hud-dinheiro">0</span></span>
+      <span class="badge-spin normal">Spins: <span id="hud-spins-normais">0</span></span>
+      <span class="badge-spin lucky">Lucky: <span id="hud-spins-lucky">0</span></span>
     </div>
 
     <div class="lobby-botoes">
-      <button id="btn-abrir-estilos" class="btn-lobby destaque">🥊 ESTILOS (<span id="nome-estilo-atual">BÁSICO</span>)</button>
-      <button id="btn-abrir-inventario" class="btn-lobby">🎒 LOJA & INVENTÁRIO</button>
-      <button id="btn-abrir-missoes" class="btn-lobby">📋 MISSÕES</button>
-      <button id="btn-abrir-codigo" class="btn-lobby btn-secreto">🔑 CÓDIGOS</button>
+      <button id="btn-abrir-estilos" class="btn-lobby destaque">ESTILOS (<span id="nome-estilo-atual">BÁSICO</span>)</button>
+      <button id="btn-abrir-inventario" class="btn-lobby">INVENTÁRIO</button>
+      <button id="btn-abrir-missoes" class="btn-lobby">MISSÕES</button>
+      <button id="btn-abrir-codigo" class="btn-lobby btn-secreto">CÓDIGOS</button>
     </div>
   </div>
 
   <div id="lobby-dica" class="lobby-dica-flutuante">
-    Equipe as luvas [1] e caminhe até uma das 5 arenas para lutar!
+    Equipe as luvas [1] e entre em uma arena.
   </div>
 
-  <!-- HUD DE COMBATE (DENTRO DA ARENA) -->
   <div id="hud-combate" class="hud-superior escondido">
     <div class="player-hud esquerda">
       <div class="nome-vidas">
@@ -61,29 +56,25 @@
       <div class="barra-container vida-bg"><div id="vida-player" class="barra-fill vida-fill"></div></div>
       <div class="barra-container stamina-bg"><div id="stamina-player" class="barra-fill stamina-fill"></div></div>
       <div class="barra-container guarda-bg"><div id="guarda-player" class="barra-fill guarda-fill"></div></div>
-      
-      <!-- BARRA DE ULTIMATE [E] -->
       <div class="ult-box">
         <div class="barra-container ult-bg"><div id="ult-player" class="barra-fill ult-fill"></div></div>
         <span id="ult-texto" class="ult-label">ULT: 0%</span>
       </div>
-
-      <!-- STATUS SANDEVISTAN [Z] -->
       <div id="sande-hud" class="sande-hud escondido">
-        <span id="sande-cargas">⚡ SANDEVISTAN: 3/3</span>
+        <span id="sande-cargas">SANDEVISTAN: 3/3</span>
         <span id="sande-cooldown">PRONTO [Z]</span>
       </div>
     </div>
 
     <div class="vs-badge">
-      <span id="nome-arena-atual">ARENA AZUL</span>
+      <span id="nome-arena-atual">ARENA</span>
       <small id="fps-counter">120 FPS</small>
     </div>
 
     <div class="player-hud direita">
       <div class="nome-vidas">
         <div id="vidas-bot" class="estrelas-vida">❤️❤️❤️</div>
-        <span class="nome">OPONENTE (BOT)</span>
+        <span class="nome">OPONENTE</span>
       </div>
       <div class="barra-container vida-bg"><div id="vida-bot" class="barra-fill vida-fill"></div></div>
       <div class="barra-container stamina-bg"><div id="stamina-bot" class="barra-fill stamina-fill"></div></div>
@@ -91,14 +82,12 @@
     </div>
   </div>
 
-  <!-- MODAL 1: ESTILOS (BONECO + 3 SLOTS + RARIDADE) -->
   <div id="modal-estilos" class="modal-overlay escondido">
     <div class="modal-card modal-largo">
       <div class="modal-topo">
-        <h2>ESTILOS DE LUTA</h2>
+        <h2>ESTILOS</h2>
         <button class="btn-fechar-modal" data-fechar="modal-estilos">✕</button>
       </div>
-
       <div class="estilos-showcase">
         <div class="boneco-preview">
           <div id="preview-avatar" class="avatar-circulo">
@@ -106,89 +95,80 @@
             <div id="preview-luva-dir" class="avatar-luva dir"></div>
           </div>
           <h3 id="preview-estilo-nome">BÁSICO</h3>
-          <span id="preview-estilo-raridade" class="tag-raridade comum">COMUM • 100%</span>
+          <span id="preview-estilo-raridade" class="tag-raridade comum">COMUM</span>
         </div>
-
         <div class="slots-container">
-          <p class="sub-titulo">SEUS 3 SLOTS DE ESTILO (CLIQUE PARA EQUIPAR)</p>
+          <p class="sub-titulo">SLOTS DE ESTILO</p>
           <div class="slots-grid" id="slots-estilos-grid"></div>
-
           <div class="spin-botoes">
-            <button id="btn-spin-normal" class="btn-primario">🎲 GIRAR NORMAL (<span id="btn-qtd-normal">0</span>)</button>
-            <button id="btn-spin-lucky" class="btn-lucky">🍀 GIRAR LUCKY (<span id="btn-qtd-lucky">0</span>)</button>
+            <button id="btn-spin-normal" class="btn-primario">NORMAL (<span id="btn-qtd-normal">0</span>)</button>
+            <button id="btn-spin-lucky" class="btn-lucky">LUCKY (<span id="btn-qtd-lucky">0</span>)</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: LOJA & INVENTÁRIO (LUVAS E MAPAS) -->
   <div id="modal-inventario" class="modal-overlay escondido">
     <div class="modal-card modal-largo">
       <div class="modal-topo">
-        <h2>LOJA & INVENTÁRIO (💵 $<span id="loja-dinheiro">0</span>)</h2>
+        <h2>LOJA ($<span id="loja-dinheiro">0</span>)</h2>
         <button class="btn-fechar-modal" data-fechar="modal-inventario">✕</button>
       </div>
       <div class="abas-loja">
-        <button class="aba-loja-btn ativa" data-aba="luvas">🥊 LUVAS</button>
-        <button class="aba-loja-btn" data-aba="mapas">🗺️ MAPAS DE ARENA</button>
+        <button class="aba-loja-btn ativa" data-aba="luvas">LUVAS</button>
+        <button class="aba-loja-btn" data-aba="mapas">MAPAS</button>
       </div>
       <div id="grid-itens-loja" class="grid-itens-loja"></div>
     </div>
   </div>
 
-  <!-- MODAL 3: MISSÕES DIÁRIAS -->
   <div id="modal-missoes" class="modal-overlay escondido">
     <div class="modal-card modal-largo">
       <div class="modal-topo">
-        <h2>MISSÕES DIÁRIAS</h2>
+        <h2>MISSÕES</h2>
         <button class="btn-fechar-modal" data-fechar="modal-missoes">✕</button>
       </div>
-      <p class="sub-titulo">Complete metas jogando (10 -> 50 -> ... -> 1000) para ganhar Dinheiro e Spins!</p>
+      <p class="sub-titulo">Metas diárias (10 até 1000):</p>
       <div id="lista-missoes" class="lista-missoes"></div>
     </div>
   </div>
 
-  <!-- MODAL 4: CÓDIGOS PROMOCIONAIS E SENHA SECRETA -->
   <div id="modal-codigo" class="modal-overlay escondido">
     <div class="modal-card">
       <div class="modal-topo">
-        <h2>RESGATAR CÓDIGO</h2>
+        <h2>CÓDIGOS</h2>
         <button class="btn-fechar-modal" data-fechar="modal-codigo">✕</button>
       </div>
-      <p class="sub-titulo">Digite um código promocional ou senha especial:</p>
-      <input type="text" id="input-codigo-secreto" placeholder="Ex: BETA, SANDEVISTAN..." />
+      <p class="sub-titulo">Insira o código:</p>
+      <input type="text" id="input-codigo-secreto" placeholder="Código..." />
       <span id="msg-codigo" class="msg-codigo"></span>
-      <button id="btn-confirmar-codigo" class="btn-primario full-w">RESGATAR AGORA</button>
+      <button id="btn-confirmar-codigo" class="btn-primario full-w">RESGATAR</button>
     </div>
   </div>
 
-  <!-- OVERLAY KNOCKDOWN / FIM DE LUTA -->
   <div id="overlay-status" class="overlay-centro escondido">
     <h1 id="titulo-overlay">KNOCKDOWN!</h1>
-    <p id="subtitulo-overlay">Levantando em 5.0s...</p>
-    <button id="btn-voltar-lobby" class="escondido">VOLTAR PARA O LOBBY</button>
+    <p id="subtitulo-overlay">5.0s...</p>
+    <button id="btn-voltar-lobby" class="escondido">LOBBY</button>
   </div>
 
-  <!-- CANVAS PRINCIPAL -->
   <canvas id="arena"></canvas>
 
-  <!-- HOTBAR INFERIOR (EQUIPAR LUVA TECLA 1) -->
   <div class="hotbar-container">
-    <button id="slot-luva" class="hotbar-slot" title="Pressione 1 para equipar">
+    <button id="slot-luva" class="hotbar-slot">
       <span class="slot-num">1</span>
       <span class="slot-icon">🥊</span>
       <span class="slot-label">LUVAS</span>
     </button>
   </div>
 
-  <!-- CONTROLES MOBILE -->
   <div class="controles-mobile">
     <div id="joystick-base" class="joystick-base">
       <div id="joystick-stick" class="joystick-stick"></div>
     </div>
-
     <div class="botoes-acao-mobile">
+      <button id="mob-cam" class="btn-mob cam">3D [T]</button>
       <button id="mob-ult" class="btn-mob ult escondido">ULT [E]</button>
       <button id="mob-sande" class="btn-mob sande escondido">SANDE [Z]</button>
       <button id="mob-dash" class="btn-mob dash">DASH</button>
@@ -203,6 +183,7 @@
   <script src="js/sound.js"></script>
   <script src="js/lutador.js"></script>
   <script src="js/ultimate.js"></script>
+  <script src="js/camera3d.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
