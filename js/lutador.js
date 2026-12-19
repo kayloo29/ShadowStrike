@@ -11,24 +11,21 @@ class Lutador {
     this.estilo = CONFIG.ESTILOS_ROLETA[0];
     this.corLuvaCosmetica = null;
 
-    // Vidas, Stamina, Guarda e Ultimate
     this.vidasRestantes = CONFIG.VIDAS_TOTAIS;
     this.quedasSofridas = 0;
     this.vida = CONFIG.VIDA_MAX;
     this.stamina = CONFIG.STAMINA_MAX;
     this.guarda = CONFIG.GUARDA_MAX;
-    this.ultCarga = 0; // Vai de 0 a 100%
+    this.ultCarga = 0;
 
-    // Estados
     this.angulo = isBot ? Math.PI : 0;
-    this.estado = "LIVRE"; // LIVRE, ATACANDO, DEFENDENDO, DASH, STUN, CAIDO, ULT_EXEC
+    this.estado = "LIVRE";
     this.tipoAtaque = null;
     this.faseAtaque = null;
     this.timerEstado = 0;
     this.cooldownDash = 0;
     this.jaAcertouGolpe = false;
 
-    // Sandevistan (Exclusivo David Martinez)
     this.sandeAtivo = false;
     this.sandeTimer = 0;
     this.sandeCargas = CONFIG.SANDE_CARGAS_MAX;
@@ -36,13 +33,13 @@ class Lutador {
     this.aurasColoridas = [];
     this.hueAura = 0;
 
-    // Movimento e Efeitos
     this.vx = 0;
     this.vy = 0;
     this.dashDirX = 0;
     this.dashDirY = 0;
     this.flashDano = 0;
     this.comboM1 = 0;
+    this.podeFintar = true;
   }
 
   resetarParaRound(x, y) {
@@ -56,6 +53,7 @@ class Lutador {
     this.timerEstado = 0;
     this.sandeAtivo = false;
     this.sandeTimer = 0;
+    this.podeFintar = true;
   }
 
   ganharCargaUlt(valor) {
@@ -79,6 +77,21 @@ class Lutador {
 
   iniciarAtaque(tipo) {
     if (!this.luvasEquipadas) return false;
+
+    if (tipo === "M2" && this.estado === "ATACANDO" && this.tipoAtaque === "M1" && this.podeFintar) {
+      if (this.stamina < CONFIG.CUSTO_M2) return false;
+      this.stamina -= CONFIG.CUSTO_M2;
+      this.podeFintar = false;
+      this.tipoAtaque = "M2";
+      this.faseAtaque = "STARTUP";
+      this.jaAcertouGolpe = false;
+      const fatorVel = this.sandeAtivo ? 0.55 : 1.0;
+      this.timerEstado = CONFIG.STARTUP_M2 * 0.85 * fatorVel;
+      tocarSom("dash");
+      setTimeout(() => tocarSom("m2"), 120);
+      return true;
+    }
+
     if (this.estado !== "LIVRE") return false;
     const custo = tipo === "M1" ? CONFIG.CUSTO_M1 : CONFIG.CUSTO_M2;
     if (this.stamina < custo) return false;
@@ -135,7 +148,6 @@ class Lutador {
     if (this.cooldownDash > 0) this.cooldownDash -= dtEfetivo;
     if (this.flashDano > 0) this.flashDano -= dtEfetivo;
 
-    // Timer do Sandevistan
     if (this.sandeAtivo) {
       this.sandeTimer -= dt;
       this.hueAura = (this.hueAura + 420 * dt) % 360;
@@ -152,18 +164,15 @@ class Lutador {
       }
     }
 
-    // Atualizar auras leves (sem clonar boneco para zero lag)
     this.aurasColoridas.forEach(a => a.alpha -= 2.8 * dt);
     this.aurasColoridas = this.aurasColoridas.filter(a => a.alpha > 0);
 
-    // Direção do olhar
     if (!modoLobby && oponente && this.estado !== "CAIDO") {
       this.angulo = Math.atan2(oponente.y - this.y, oponente.x - this.x);
     } else if (modoLobby && (this.vx !== 0 || this.vy !== 0)) {
       this.angulo = Math.atan2(this.vy, this.vx);
     }
 
-    // Regeneração
     if (this.estado === "LIVRE") {
       this.stamina = Math.min(CONFIG.STAMINA_MAX, this.stamina + CONFIG.REGEN_STAMINA_SEG * dtEfetivo);
       this.guarda = Math.min(CONFIG.GUARDA_MAX, this.guarda + CONFIG.REGEN_GUARDA_SEG * dtEfetivo);
@@ -205,13 +214,11 @@ class Lutador {
       if (this.timerEstado <= 0) this.estado = "LIVRE";
     }
 
-    // Limites
     const margem = this.raio + 20;
     const topoMin = modoLobby ? 140 : margem;
     this.x = Math.max(margem, Math.min(arenaW - margem, this.x));
     this.y = Math.max(topoMin, Math.min(arenaH - margem, this.y));
 
-    // Colisão física entre lutadores
     if (!modoLobby && oponente && this.estado !== "ULT_EXEC") {
       const dist = Math.hypot(oponente.x - this.x, oponente.y - this.y);
       const minDist = this.raio + oponente.raio;
@@ -257,7 +264,6 @@ class Lutador {
       ctx.setLineDash([]);
     }
 
-    // Corpo
     ctx.beginPath();
     ctx.arc(0, 0, this.raio, 0, Math.PI * 2);
     ctx.fillStyle = this.flashDano > 0 ? "#ffffff" : this.cor;
@@ -266,7 +272,6 @@ class Lutador {
     ctx.strokeStyle = "#0f172a";
     ctx.stroke();
 
-    // Luvas
     if (this.luvasEquipadas) {
       let luvaEsqX = 18, luvaEsqY = -18;
       let luvaDirX = 18, luvaDirY = 18;
