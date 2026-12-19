@@ -7,7 +7,7 @@ canvas.height = CONFIG.ALTURA_ARENA;
 const player = new Lutador({ nome: "Você", x: 500, y: 460, cor: "#00e5ff", isBot: false });
 const bot = new Lutador({ nome: "Bot", x: 740, y: 270, cor: "#ef4444", isBot: true });
 
-let modoJogo = "INTRO"; // INTRO, LOBBY, ARENA
+let modoJogo = "INTRO";
 let arenaAtual = CONFIG.ARENAS[0];
 let abaLojaAtual = "luvas";
 let particulas = [];
@@ -20,7 +20,6 @@ let iaTimerDecisao = 0;
 let esquivaPerfeitaAtiva = false;
 let timerEsquivaPerfeita = 0;
 
-// ================= TRANSIÇÃO ANIMADA DE TELA / LOJA =================
 function executarTransicao(callbackMeio) {
   const trans = document.getElementById("transicao-tela");
   trans.classList.add("ativa");
@@ -34,7 +33,6 @@ function executarTransicao(callbackMeio) {
   }, 320);
 }
 
-// ================= TELA DE ABERTURA (SHADOW STRIKE) =================
 setTimeout(() => {
   const intro = document.getElementById("intro-screen");
   if (intro) {
@@ -70,7 +68,6 @@ function aplicarDadosSalvosNoPlayer() {
   document.getElementById("mob-sande").classList.toggle("escondido", !isDavid);
 }
 
-// ================= EQUIPAR LUVAS (TECLA 1 OU MOBILE) =================
 const slotLuva = document.getElementById("slot-luva");
 function alternarLuvas() {
   player.luvasEquipadas = !player.luvasEquipadas;
@@ -82,7 +79,6 @@ function alternarLuvas() {
 }
 slotLuva.addEventListener("click", alternarLuvas);
 
-// ================= MODAIS COM TRANSIÇÃO ANIMADA =================
 document.querySelectorAll(".btn-fechar-modal").forEach(btn => {
   btn.addEventListener("click", () => {
     const idModal = btn.dataset.fechar;
@@ -93,7 +89,6 @@ document.querySelectorAll(".btn-fechar-modal").forEach(btn => {
   });
 });
 
-// 1. Modal Estilos (3 Slots + Roleta Normal e Lucky)
 document.getElementById("btn-abrir-estilos").addEventListener("click", () => {
   executarTransicao(() => {
     renderizarModalEstilos();
@@ -135,8 +130,8 @@ function renderizarModalEstilos() {
 }
 
 function girarRoletaEstilo(isLucky) {
-  if (isLucky && SAVE.spinsLucky <= 0) return alert("Sem Lucky Spins! Use códigos ou complete missões.");
-  if (!isLucky && SAVE.spinsNormais <= 0) return alert("Sem Spins Normais! Use códigos ou complete missões.");
+  if (isLucky && SAVE.spinsLucky <= 0) return alert("Sem Lucky Spins!");
+  if (!isLucky && SAVE.spinsNormais <= 0) return alert("Sem Spins Normais!");
 
   if (isLucky) SAVE.spinsLucky--;
   else SAVE.spinsNormais--;
@@ -161,7 +156,6 @@ function girarRoletaEstilo(isLucky) {
 document.getElementById("btn-spin-normal").addEventListener("click", () => girarRoletaEstilo(false));
 document.getElementById("btn-spin-lucky").addEventListener("click", () => girarRoletaEstilo(true));
 
-// 2. Modal Loja & Inventário (Luvas e Mapas)
 document.getElementById("btn-abrir-inventario").addEventListener("click", () => {
   executarTransicao(() => {
     renderizarLojaInventario();
@@ -209,7 +203,7 @@ function renderizarLojaInventario() {
         if (abaLojaAtual === "luvas") SAVE.luvaEquipada = item.id;
         else SAVE.mapaEquipado = item.id;
       } else {
-        if (SAVE.dinheiro < item.preco) return alert("Dinheiro insuficiente! Faça missões diárias.");
+        if (SAVE.dinheiro < item.preco) return alert("Dinheiro insuficiente!");
         SAVE.dinheiro -= item.preco;
         comprados.push(item.id);
         if (abaLojaAtual === "luvas") SAVE.luvaEquipada = item.id;
@@ -223,7 +217,6 @@ function renderizarLojaInventario() {
     grid.appendChild(card);
   });
 }
-// 3. Modal Missões Diárias
 document.getElementById("btn-abrir-missoes").addEventListener("click", () => {
   executarTransicao(() => {
     renderizarMissoesDiarias();
@@ -251,7 +244,7 @@ function renderizarMissoesDiarias() {
     card.innerHTML = `
       <div class="missao-info">
         <h4>${d.titulo} (${Math.min(m.atual, meta)} / ${meta})</h4>
-        <p>${m.concluidaHoje ? "✅ Meta máxima de 1000 concluída hoje! Volte amanhã." : d.desc}</p>
+        <p>${m.concluidaHoje ? "Meta máxima de 1000 concluída hoje! Volte amanhã." : d.desc}</p>
       </div>
       <div class="missao-recompensa">
         ${m.concluidaHoje ? "CONCLUÍDO" : `+$${premio} & +1 Spin`}
@@ -261,7 +254,6 @@ function renderizarMissoesDiarias() {
   });
 }
 
-// 4. Modal Códigos & Senha Secreta
 document.getElementById("btn-abrir-codigo").addEventListener("click", () => {
   document.getElementById("modal-codigo").classList.remove("escondido");
   document.getElementById("msg-codigo").textContent = "";
@@ -274,18 +266,16 @@ document.getElementById("btn-confirmar-codigo").addEventListener("click", () => 
 
   if (!code) return;
 
-  // Senha Secreta David Martinez
   if (code === CONFIG.SENHA_DAVID) {
     SAVE.slotsEstilos[SAVE.slotEquipado] = CONFIG.ESTILO_DAVID;
     salvarProgresso();
     aplicarDadosSalvosNoPlayer();
     msg.style.color = "#4ade80";
-    msg.textContent = "⚡ ESTILO DAVID MARTINEZ EQUIPADO NO SLOT ATUAL!";
+    msg.textContent = "ESTILO DAVID MARTINEZ EQUIPADO NO SLOT ATUAL!";
     tocarSom("sandevistan");
     return;
   }
 
-  // Códigos Promocionais (uso único)
   if (CONFIG.CODIGOS_PROMO[code]) {
     if (SAVE.codigosUsados.includes(code)) {
       msg.style.color = "#ef4444";
@@ -300,7 +290,7 @@ document.getElementById("btn-confirmar-codigo").addEventListener("click", () => 
     salvarProgresso();
     aplicarDadosSalvosNoPlayer();
     msg.style.color = "#4ade80";
-    msg.textContent = `🎉 Resgatado! +${recompensa.normal} Spins, +${recompensa.lucky} Lucky e +$${recompensa.dinheiro}!`;
+    msg.textContent = `Resgatado! +${recompensa.normal} Spins, +${recompensa.lucky} Lucky e +$${recompensa.dinheiro}!`;
     tocarSom("sino");
   } else {
     msg.style.color = "#ef4444";
@@ -308,7 +298,6 @@ document.getElementById("btn-confirmar-codigo").addEventListener("click", () => 
   }
 });
 
-// ================= CONTROLES PC & MOBILE =================
 const teclas = {};
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
@@ -316,6 +305,7 @@ window.addEventListener("keydown", (e) => {
 
   if (modoJogo === "INTRO") return;
   if (k === "1") alternarLuvas();
+  if (k === "t" && modoJogo === "ARENA") alternarCamera3D();
 
   if (jogoPausado) return;
   if (k === "z") player.ativarSandevistan();
@@ -341,7 +331,6 @@ canvas.addEventListener("mousedown", (e) => {
 });
 canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 
-// Controles Mobile
 let joyX = 0, joyY = 0;
 const joyBase = document.getElementById("joystick-base");
 const joyStick = document.getElementById("joystick-stick");
@@ -365,6 +354,10 @@ joyBase.addEventListener("touchend", () => {
   joyStick.style.transform = "translate(-50%, -50%)";
 });
 
+document.getElementById("mob-cam").addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  if (modoJogo === "ARENA") alternarCamera3D();
+});
 document.getElementById("mob-m1").addEventListener("touchstart", (e) => { e.preventDefault(); player.iniciarAtaque("M1"); });
 document.getElementById("mob-m2").addEventListener("touchstart", (e) => { e.preventDefault(); player.iniciarAtaque("M2"); });
 document.getElementById("mob-sande").addEventListener("touchstart", (e) => { e.preventDefault(); player.ativarSandevistan(); });
@@ -386,10 +379,21 @@ function obterDirecaoInput() {
   if (teclas["d"] || teclas["arrowright"]) dx += 1;
   const mag = Math.hypot(dx, dy);
   if (mag > 1) { dx /= mag; dy /= mag; }
+
+  // Na câmera 3D, W/S avança e recua na direção do oponente, A/D contorna lateralmente
+  if (modoJogo === "ARENA" && camera3D.ativa && (dx !== 0 || dy !== 0)) {
+    const frenteX = Math.cos(player.angulo);
+    const frenteY = Math.sin(player.angulo);
+    const ladoX = -frenteY;
+    const ladoY = frenteX;
+    const avanco = -dy;
+    return {
+      dx: frenteX * avanco + ladoX * dx,
+      dy: frenteY * avanco + ladoY * dx
+    };
+  }
   return { dx, dy };
 }
-
-// ================= ESQUIVA PERFEITA =================
 function tentarDashComEsquivaPerfeita() {
   const { dx, dy } = obterDirecaoInput();
   const deuDash = player.iniciarDash(dx, dy);
@@ -424,7 +428,6 @@ function encerrarEsquivaPerfeita() {
   if (bot.estado === "STUN") bot.estado = "LIVRE";
 }
 
-// ================= ENTRAR E SAIR DAS ARENAS =================
 function entrarNaArena(arenaEscolhida) {
   arenaAtual = arenaEscolhida;
   executarTransicao(() => {
@@ -456,6 +459,7 @@ document.getElementById("btn-voltar-lobby").addEventListener("click", () => {
     document.getElementById("lobby-dica").classList.remove("escondido");
     encerrarEsquivaPerfeita();
     finalizarUltimate(player);
+    camera3D.ativa = false;
     player.sandeAtivo = false;
     player.x = 500;
     player.y = 475;
@@ -465,7 +469,6 @@ document.getElementById("btn-voltar-lobby").addEventListener("click", () => {
   });
 });
 
-// ================= COMBATE & KNOCKDOWN =================
 function criarParticulas(x, y, cor, qtd = 14) {
   for (let i = 0; i < qtd; i++) {
     const ang = Math.random() * Math.PI * 2;
@@ -482,6 +485,7 @@ function verificarGolpes(atacante, defensor) {
   const dist = Math.hypot(hitbox.x - defensor.x, hitbox.y - defensor.y);
   if (dist <= hitbox.raio + defensor.raio) {
     atacante.jaAcertouGolpe = true;
+    atacante.podeFintar = true;
     const isPesado = atacante.tipoAtaque === "M2";
     const multSande = atacante.sandeAtivo ? 1.35 : 1.0;
     const multTotal = atacante.estilo.multDano * multSande;
@@ -767,7 +771,7 @@ function loop(agora) {
       if (player.luvasEquipadas) {
         entrarNaArena(sobreArena);
       } else {
-        dica.textContent = "⚠️ Aperte [1] ou clique na LUVA embaixo para equipar e entrar na arena!";
+        dica.textContent = "Aperte [1] ou clique na LUVA embaixo para equipar e entrar na arena!";
         dica.style.color = "#facc15";
       }
     } else {
@@ -797,11 +801,15 @@ function loop(agora) {
     ctx.save();
     if (tremor > 0) ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
 
-    desenharArenaLuta();
-    bot.desenhar(ctx);
-    player.desenhar(ctx);
+    if (camera3D.ativa) {
+      desenharCena3D(ctx, player, bot, arenaAtual, SAVE.mapaEquipado, particulas);
+    } else {
+      desenharArenaLuta();
+      bot.desenhar(ctx);
+      player.desenhar(ctx);
+      particulas.forEach(p => { ctx.fillStyle = p.cor; ctx.fillRect(p.x, p.y, 5, 5); });
+    }
 
-    particulas.forEach(p => { ctx.fillStyle = p.cor; ctx.fillRect(p.x, p.y, 5, 5); });
     ctx.restore();
   }
 
